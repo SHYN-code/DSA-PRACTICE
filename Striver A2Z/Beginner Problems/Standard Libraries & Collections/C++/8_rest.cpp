@@ -7,7 +7,7 @@ int doubleMark(int mark){
 void printMark(int mark){
     cout << mark << ' ';
 }
-
+            
 int main()
 {
 
@@ -144,7 +144,7 @@ int main()
 
 //? For [2, 4, 8], the running totals are 2, 2 + 4 = 6 and 2 + 4 + 8 = 14. The following code saves those totals in a separate vector.
     vector<int> value = {2, 4, 8};
-    vector<int> totals(value.size());     // Make room for three results
+    vector<int> totals(values.size());     // Make room for three results
     partial_sum(value.begin(), value.end(), totals.begin());
 
     for(int total : totals){
@@ -173,10 +173,10 @@ int main()
 //? doubleMark calculates a value, while printMark displays a value.
 //*functions written above int main() 
     vector<int> markss = {20, 30, 40};
-    vector<int> doubled(markss.size());
+    vector<int> doubled(marks.size());
     
     // save each doubled mark in the corresponding output position
-    transform(markss.begin(), markss.end(), doubled.begin(), doubleMark);
+    transform(marks.begin(), marks.end(), doubled.begin(), doubleMark);
 
     // Print the values saved in the output vector.
     for_each(doubled.begin(), doubled.end(), printMark);
