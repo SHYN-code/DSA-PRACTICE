@@ -26,8 +26,7 @@ int main()
 
 //todo : Functions----
 //* sort(first,last)         Arrange smallest first
-//* sort(first,last,cmp)     Arrange largest first
-
+//* sort(first,last,cmp)     Arrange using a custom rule (greater<int>() for largest first)
 
 
 
@@ -38,12 +37,13 @@ int main()
     vector<int> values = {2,4,4,8};
     auto pos = find(values.begin(),values.end(),4);
     if(pos != values.end()){
-        cout << pos - values.begin() << '\n';     // Index !
+        cout << pos - values.begin() << '\n';     // Index 1
     }
-    cout <<count(values.begin(),values.end(),4) << '\n'; //2
+    cout << count(values.begin(), values.end(), 4) << '\n';        // 2
+    cout << accumulate(values.begin(), values.end(), 0LL) << '\n'; // 18
 
 //* find returns an iterator. 
-//* ount returns the number of matches directly. 
+//* Count returns the number of matches directly. 
 
 //? min_element and max_element locate the smallest and largest values. Both return iterators
 //? For an empty range, both return the end iterator, so check before reading the result with *.
@@ -73,11 +73,11 @@ int main()
 
     cout << first - values1.begin() << '\n';  // 1
     cout << after - values1.begin() << '\n';  // 3
-    cout << after - first;                   // 2 copies of 4
+    cout << after - first << '\n';            // 2 copies of 4               
 
 //* At index 1, the first 4 satisfies “greater than or equal to 4.”
 //* At index 3, the value 8 is the first value to satisfy “strictly greater than 4.” 
-//*  The distance between those positions is 3 - 1 = 2, the exact number of copies.
+//* The distance between those positions is 3 - 1 = 2, the exact number of copies.
 //* If the target is 8, upper_bound returns end() because no larger value exists. That position still works as a boundary. Reading a value from end() is invalid.
 
 //? On a sorted vector, each search takes O(log N) time and O(1) auxiliary space. Subtracting two vector iterators takes O(1) time.
@@ -86,8 +86,8 @@ int main()
 
 //todo : Functions----
 //* binary_search(b,e,x)           Check for a value
-//* lo = lower_bound(b,e,x)        First value at x
-//* hi = upper_bound(b,e,x)        Find value above x
+//* lo = lower_bound(b,e,x)        First value at >= x
+//* hi = upper_bound(b,e,x)        Find value > x
 //* hi - lo                        Count values in group
 
 
@@ -122,6 +122,7 @@ int main()
     vector<int> marks = {40, 20, 40, 30, 20};
     sort(marks.begin(), marks.end());        // 20 20 30 40 40 
     auto newEnd = unique(marks.begin(), marks.end());
+    marks.erase(newEnd, marks.end());
 
 //* There are two steps after sorting. unique moves the kept values to the front and returns the position just past the useful part. 
 //* The vector still has five positions. erase removes the leftover positions and changes the actual size to three.
@@ -129,10 +130,10 @@ int main()
 //? Removing a target value, or removing adjacent duplicates from sorted data, takes O(N) time and O(1) auxiliary space. If sorting is required first, the overall time becomes O(N log N).
 
 //todo : 
-//* p = unique(b,e)                Keep adjacent values ones
+//* p = unique(b,e)                Keep adjacent duplicates ones
 //* v.erase(p,e)eg (p,v.end())     Shrink to the kept values
 //* p = remove(b,e,4)              skip a target value
-//* v.erase(p,e)                   Shrink to the largest value
+//* v.erase(p,e)                   Shrink to the kept value
 
 
 
@@ -144,12 +145,14 @@ int main()
 
 //? For [2, 4, 8], the running totals are 2, 2 + 4 = 6 and 2 + 4 + 8 = 14. The following code saves those totals in a separate vector.
     vector<int> value = {2, 4, 8};
-    vector<int> totals(values.size());     // Make room for three results
+    vector<int> totals(value.size());     // Make room for three results
     partial_sum(value.begin(), value.end(), totals.begin());
 
     for(int total : totals){
         cout << total << ' ';  // 2 6 14
     }
+    cout << '\n';
+
 //* All three algorithms take O(N) time and O(1) working space for integers. A separate output vector for N running totals requires O(N) storage.
 
 //todo : 
@@ -160,7 +163,7 @@ int main()
 
 
 //! Standard STL maths functions used in DSA
-//* pow(base,exponent)           Raise to a power
+//* pow(base,exponent)           Raise to a power         (returns double-avoid for exact large integers)
 //* gcd(a,b)                     Greatest Common Divisor
 //* lcm(a,b)                     Least Common Multiple
 
@@ -173,13 +176,14 @@ int main()
 //? doubleMark calculates a value, while printMark displays a value.
 //*functions written above int main() 
     vector<int> markss = {20, 30, 40};
-    vector<int> doubled(marks.size());
+    vector<int> doubled(markss.size());
     
     // save each doubled mark in the corresponding output position
-    transform(marks.begin(), marks.end(), doubled.begin(), doubleMark);
+    transform(markss.begin(), markss.end(), doubled.begin(), doubleMark);
 
     // Print the values saved in the output vector.
     for_each(doubled.begin(), doubled.end(), printMark);
+    cout << '\n';
 
 
 return 0;
